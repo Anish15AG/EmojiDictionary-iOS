@@ -45,6 +45,8 @@ class EmojiTableViewController: UITableViewController {
         cell.contentConfiguration = content
 
         cell.showsReorderControl = true
+        cell.accessoryType = .detailDisclosureButton
+        
         return cell
     }
     
@@ -53,6 +55,9 @@ class EmojiTableViewController: UITableViewController {
         print("\(emoji.symbol) - \(indexPath)")
     }
 
+    override func tableView(_ tableView: UITableView, accessoryButtonTappedForRowWith indexPath: IndexPath) {
+        print("Accessory button tapped for row \(emojis[indexPath.row].name)")
+    }
 
     /*
     // Override to support conditional editing of the table view.
@@ -88,10 +93,10 @@ class EmojiTableViewController: UITableViewController {
     }
     
     //Reloading View
-//    override func viewWillAppear(_ animated: Bool) {
-//        super.viewWillAppear(animated)
-//        tableView.reloadData()
-//    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        tableView.reloadData()
+    }
 
     /*
     // Override to support conditional rearranging of the table view.
