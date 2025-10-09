@@ -34,15 +34,17 @@ class EmojiTableViewController: UITableViewController {
 
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "EmojiCell", for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: "EmojiCell", for: indexPath) as! EmojiTableViewCell
         
         let emoji = emojis[indexPath.row]
+        
+        cell.updateEmoji(with: emoji)
 
         // Configure the cell...
-        var content = cell.defaultContentConfiguration()
-        content.text = "\(emoji.symbol) - \(emoji.name)"
-        content.secondaryText = emoji.description
-        cell.contentConfiguration = content
+//        var content = cell.defaultContentConfiguration()
+//        content.text = "\(emoji.symbol) - \(emoji.name)"
+//        content.secondaryText = emoji.description
+//        cell.contentConfiguration = content
 
         cell.showsReorderControl = true
         cell.accessoryType = .detailDisclosureButton
