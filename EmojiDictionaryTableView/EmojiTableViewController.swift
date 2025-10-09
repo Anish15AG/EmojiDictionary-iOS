@@ -20,6 +20,26 @@ class EmojiTableViewController: UITableViewController {
         // self.navigationItem.rightBarButtonItem = self.editButtonItem
     }
 
+    @IBSegueAction func addEditSegueAction(_ coder: NSCoder, sender: Any?) -> AddEditEmojiTableViewController? {
+        
+        if let cell = sender as? UITableViewCell, let indexPath = tableView.indexPath(for: cell) {
+            
+            let emojiToEdit = emojis[indexPath.row]
+            
+            return AddEditEmojiTableViewController(coder: coder, emoji: emojiToEdit)
+        } else {
+            return AddEditEmojiTableViewController(coder: coder, emoji: nil)
+        }
+        
+    }
+    
+    @IBAction func unwindToEmojiViewController( segue: UIStoryboardSegue) {
+        if let sourceVC = segue.source as? AddEditEmojiTableViewController, let emoji = sourceVC.emoji {
+            print(emoji.name)
+        }
+        
+    }
+    
     // MARK: - Table view data source
 
     override func numberOfSections(in tableView: UITableView) -> Int {
@@ -69,17 +89,17 @@ class EmojiTableViewController: UITableViewController {
     }
     */
 
-    /*
+
     // Override to support editing the table view.
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
+            emojis.remove(at: indexPath.row)
             // Delete the row from the data source
-            tableView.deleteRows(at: [indexPath], with: .fade)
-        } else if editingStyle == .insert {
+            tableView.deleteRows(at: [indexPath], with: .automatic)
+        } //else if editingStyle == .insert {
             // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-        }    
+          
     }
-    */
 
 
     // Override to support rearranging the table view.
@@ -91,7 +111,7 @@ class EmojiTableViewController: UITableViewController {
 
     //to avoid deleting the emojis
     override func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
-        return .none
+        return .delete
     }
     
     //Reloading View
